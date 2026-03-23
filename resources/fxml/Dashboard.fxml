@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.DashboardController" styleClass="root" fx:id="mainLayout">
+    
+    <!-- Sidebar -->
+    <left>
+        <VBox spacing="15" styleClass="sidebar" prefWidth="240">
+            <padding>
+                <Insets top="30" right="20" bottom="30" left="20"/>
+            </padding>
+            <Label text="ShadowDesk" styleClass="h1" textFill="WHITE">
+                <graphic>
+                    <Circle radius="5" fill="#89b4fa"/>
+                </graphic>
+            </Label>
+            
+            <VBox spacing="5">
+                <Button fx:id="dashBtn" text="Dashboard" styleClass="sidebar-button" maxWidth="Infinity" onAction="#showDashboard"/>
+                <Button fx:id="processBtn" text="Process Monitor" styleClass="sidebar-button" maxWidth="Infinity" onAction="#showProcesses"/>
+                <Button fx:id="alertsBtn" text="Alerts" styleClass="sidebar-button" maxWidth="Infinity" onAction="#showAlerts"/>
+                <Button fx:id="settingsBtn" text="Settings" styleClass="sidebar-button" maxWidth="Infinity" onAction="#showSettings"/>
+                <Button fx:id="databaseBtn" text="Database" styleClass="sidebar-button" maxWidth="Infinity" onAction="#showDatabase"/>
+            </VBox>
+            
+            <VBox VBox.vgrow="ALWAYS" /> <!-- Spacer -->
+            
+            <Label text="System Status" styleClass="h2" />
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Circle radius="4" fill="#a6e3a1"/>
+                <Label text="Online" style="-fx-text-fill: #a6e3a1;"/>
+            </HBox>
+        </VBox>
+    </left>
+    
+    <!-- Main Content -->
+    <center>
+        <ScrollPane fx:id="dashboardScroll" fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;">
+            <VBox fx:id="dashboardContent" spacing="25" style="-fx-padding: 30;">
+                
+                <Label text="System Overview" styleClass="h1"/>
+                
+                <!-- Cards Row -->
+                <GridPane hgap="20" vgap="20">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                    </columnConstraints>
+                    
+                    <!-- CPU Card -->
+                    <VBox styleClass="metric-card" GridPane.columnIndex="0">
+                        <Label text="CPU Usage" styleClass="card-title"/>
+                        <Label fx:id="cpuLabel" text="0%" styleClass="card-value"/>
+                        <Label text="Load" style="-fx-text-fill: #a6adc8;"/>
+                    </VBox>
+                    
+                    <!-- Memory Card -->
+                    <VBox styleClass="metric-card" GridPane.columnIndex="1">
+                        <Label text="Memory" styleClass="card-title"/>
+                        <Label fx:id="memoryLabel" text="0 GB" styleClass="card-value"/>
+                        <Label text="Used / Total" style="-fx-text-fill: #a6adc8;"/>
+                    </VBox>
+                    
+                    <!-- Network Card -->
+                    <VBox styleClass="metric-card" GridPane.columnIndex="2">
+                        <Label text="Network" styleClass="card-title"/>
+                        <VBox spacing="2">
+                            <Label fx:id="netUpLabel" text="↑ 0 KB/s" style="-fx-font-size: 16px; -fx-text-fill: #89b4fa;"/>
+                            <Label fx:id="netDownLabel" text="↓ 0 KB/s" style="-fx-font-size: 16px; -fx-text-fill: #a6e3a1;"/>
+                        </VBox>
+                        <Label fx:id="signalLabel" text="WiFi: --%" style="-fx-text-fill: #a6adc8; -fx-font-size: 12px;"/>
+                    </VBox>
+                    
+                    <!-- Power/GPU Card -->
+                    <VBox styleClass="metric-card" GridPane.columnIndex="3">
+                        <Label text="Power &amp; GPU" styleClass="card-title"/>
+                        <Label fx:id="powerLabel" text="0 W" styleClass="card-value"/>
+                        <Label fx:id="gpuLabel" text="GPU: 0%" style="-fx-text-fill: #f38ba8;"/>
+                    </VBox>
+                </GridPane>
+                
+                <Label text="Real-time Monitoring" styleClass="h2"/>
+                
+                <!-- Graphs Grid -->
+                <GridPane hgap="20" vgap="20">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                    </columnConstraints>
+                    
+                    <VBox styleClass="metric-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="CPU Activity" styleClass="card-title"/>
+                        <LineChart fx:id="cpuChart" title="" createSymbols="false" animated="true" legendVisible="false" minHeight="250">
+                            <xAxis><CategoryAxis label="Time" /></xAxis>
+                            <yAxis><NumberAxis label="\%" lowerBound="0" upperBound="100" autoRanging="false" /></yAxis>
+                        </LineChart>
+                    </VBox>
+                    
+                    <VBox styleClass="metric-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="GPU Activity" styleClass="card-title"/>
+                        <LineChart fx:id="gpuChart" title="" createSymbols="false" animated="true" legendVisible="false" minHeight="250">
+                            <xAxis><CategoryAxis label="Time" /></xAxis>
+                            <yAxis><NumberAxis label="\%" lowerBound="0" upperBound="100" autoRanging="false" /></yAxis>
+                        </LineChart>
+                    </VBox>
+                    
+                    <VBox styleClass="metric-card" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label text="Network Traffic" styleClass="card-title"/>
+                        <LineChart fx:id="networkChart" title="" createSymbols="false" animated="true" minHeight="250">
+                            <xAxis><CategoryAxis label="Time" /></xAxis>
+                            <yAxis><NumberAxis label="KB/s" /></yAxis>
+                        </LineChart>
+                    </VBox>
+                    
+                    <VBox styleClass="metric-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label text="Power Consumption" styleClass="card-title"/>
+                        <LineChart fx:id="powerChart" title="" createSymbols="false" animated="true" legendVisible="false" minHeight="250">
+                            <xAxis><CategoryAxis label="Time" /></xAxis>
+                            <yAxis><NumberAxis label="Watts" /></yAxis>
+                        </LineChart>
+                    </VBox>
+
+                    <VBox styleClass="metric-card" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2">
+                        <Label text="Disk I/O" styleClass="card-title"/>
+                         <Label fx:id="diskLabel" text="0 / 0 GB" style="-fx-font-size: 12px; -fx-text-fill: #a6adc8;" />
+                        <LineChart fx:id="diskChart" title="" createSymbols="false" animated="true" minHeight="250">
+                            <xAxis><CategoryAxis label="Time" /></xAxis>
+                            <yAxis><NumberAxis label="MB/s" /></yAxis>
+                        </LineChart>
+                    </VBox>
+                </GridPane>
+                
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

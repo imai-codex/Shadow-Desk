@@ -1,0 +1,182 @@
+/* Global Styles */
+.root {
+    background-color: #1e1e2e;
+    -fx-background-color: #1e1e2e;
+    font-family: "Segoe UI", sans-serif;
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-text-fill: #cdd6f4;
+}
+
+.label {
+    -fx-text-fill: #cdd6f4;
+}
+
+.h1 {
+    font-size: 24px;
+    -fx-font-size: 24px;
+    font-weight: bold;
+    -fx-font-weight: bold;
+}
+
+.h2 {
+    font-size: 18px;
+    -fx-font-size: 18px;
+    font-weight: bold;
+    -fx-font-weight: bold;
+}
+
+/* Sidebar */
+.sidebar {
+    background-color: #181825;
+    -fx-background-color: #181825;
+    padding: 20px;
+    -fx-padding: 20;
+    -fx-spacing: 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.3), 10, 0, 0, 0);
+}
+
+.sidebar-button {
+    background-color: transparent;
+    -fx-background-color: transparent;
+    -fx-text-fill: #a6adc8;
+    font-size: 16px;
+    -fx-font-size: 16px;
+    -fx-alignment: CENTER_LEFT;
+    padding: 10px 20px;
+    -fx-padding: 10 20;
+    cursor: pointer;
+    -fx-cursor: hand;
+    -fx-background-radius: 5;
+}
+
+.sidebar-button:hover {
+    background-color: #313244;
+    -fx-background-color: #313244;
+    -fx-text-fill: #ffffff;
+}
+
+.sidebar-button:selected {
+    background-color: #313244;
+    -fx-background-color: #313244;
+    -fx-text-fill: #89b4fa;
+    border-color: transparent transparent transparent #89b4fa;
+    -fx-border-color: transparent transparent transparent #89b4fa;
+    border-width: 0 0 0 4px;
+    -fx-border-width: 0 0 0 4;
+}
+
+/* Cards */
+.metric-card {
+    background-color: #313244;
+    -fx-background-color: #313244;
+    -fx-background-radius: 10;
+    padding: 15px;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 5, 0, 0, 0);
+}
+
+.card-title {
+    font-size: 14px;
+    -fx-font-size: 14px;
+    -fx-text-fill: #bac2de;
+}
+
+.card-value {
+    font-size: 28px;
+    -fx-font-size: 28px;
+    font-weight: bold;
+    -fx-font-weight: bold;
+    -fx-text-fill: #89b4fa;
+}
+
+.card-icon {
+    fill: #89b4fa;
+    -fx-fill: #89b4fa;
+}
+
+/* Charts */
+.chart {
+    background-color: transparent;
+    -fx-background-color: transparent;
+}
+
+.chart-plot-background {
+    background-color: transparent;
+    -fx-background-color: transparent;
+}
+
+.chart-series-line {
+    stroke-width: 2px;
+    -fx-stroke-width: 2px;
+}
+
+.default-color0.chart-series-line {
+    stroke: #89b4fa;
+    -fx-stroke: #89b4fa;
+}
+
+.default-color1.chart-series-line {
+    stroke: #f38ba8;
+    -fx-stroke: #f38ba8;
+}
+
+.default-color2.chart-series-line {
+    stroke: #a6e3a1;
+    -fx-stroke: #a6e3a1;
+}
+
+.default-color0.chart-line-symbol {
+    background-color: #89b4fa;
+    -fx-background-color: #89b4fa, white;
+}
+
+.default-color1.chart-line-symbol {
+    background-color: #f38ba8;
+    -fx-background-color: #f38ba8, white;
+}
+
+.default-color2.chart-line-symbol {
+    background-color: #a6e3a1;
+    -fx-background-color: #a6e3a1, white;
+}
+
+.axis {
+    -fx-tick-label-fill: #a6adc8;
+}
+
+.axis-label {
+    -fx-text-fill: #a6adc8;
+}
+
+/* Checkbox */
+.check-box {
+    -fx-text-fill: #cdd6f4;
+    font-size: 14px;
+    -fx-font-size: 14px;
+}
+
+.check-box .box {
+    background-color: #45475a;
+    -fx-background-color: #45475a;
+    border-color: #585b70;
+    -fx-border-color: #585b70;
+    border-radius: 3px;
+    -fx-border-radius: 3;
+}
+
+.check-box:selected .mark {
+    background-color: #89b4fa;
+    -fx-background-color: #89b4fa;
+}
+
+.check-box:selected .box {
+    background-color: #45475a;
+    -fx-background-color: #45475a;
+}
+
+/* Table View */
+.table-view .column-header .label {
+    -fx-text-fill: #11111b;
+    font-weight: bold;
+    -fx-font-weight: bold;
+}

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Spinner?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.SettingsController" spacing="20" style="-fx-padding: 30;">
+    
+    <Label text="Application Settings" styleClass="h1"/>
+    
+    <VBox spacing="20" styleClass="metric-card">
+        
+        <Label text="Monitoring Configuration" styleClass="h2"/>
+        
+        <GridPane hgap="20" vgap="15">
+            <columnConstraints>
+                <ColumnConstraints minWidth="200" prefWidth="250"/>
+                <ColumnConstraints minWidth="200" prefWidth="250"/>
+            </columnConstraints>
+            
+            <Label text="CPU Alert Threshold (%)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="cpuThresholdInput" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            
+            <Label text="Memory Alert Threshold (GB)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="memThresholdInput" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            
+            <Label text="Disk Usage Threshold (%)" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="diskThresholdInput" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            
+            <Label text="Refresh Interval (Seconds)" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <Spinner fx:id="refreshRateSpinner" min="1" max="60" initialValue="1" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        </GridPane>
+        
+        <VBox spacing="10">
+            <Label text="Active Modules" styleClass="h2"/>
+            <CheckBox fx:id="procMonCheck" text="Enable Process Monitoring" selected="true"/>
+            <CheckBox fx:id="netMonCheck" text="Enable Network Monitoring" selected="true"/>
+            <CheckBox fx:id="dbLogCheck" text="Enable Database Logging" selected="true"/>
+        </VBox>
+        
+        <Button text="Save Settings" onAction="#saveSettings" style="-fx-font-weight: bold;"/>
+    </VBox>
+</VBox>
